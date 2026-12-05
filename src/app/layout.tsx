@@ -35,7 +35,14 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="antialiased bg-white dark:bg-dark-bg">{children}</body>
+      <body className="antialiased bg-white dark:bg-dark-bg">
+        {children}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={'{"token": "950bb9c19402460880dc9822f053502f"}'}
+        />
+      </body>
     </html>
   );
 }
