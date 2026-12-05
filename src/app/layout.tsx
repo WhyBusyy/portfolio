@@ -40,7 +40,7 @@ export default function RootLayout({
         <script
           defer
           src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={'{"token": "950bb9c19402460880dc9822f053502f"}'}
+          data-cf-beacon={'{"token": "7989cec9e3d740119cb82e427ded813a"}'}
         />
       </body>
     </html>
