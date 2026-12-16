@@ -29,9 +29,28 @@ interface SideProject {
 
 const sideProjects: SideProject[] = [
   {
+    title: "커플듀티 - 교대근무 커플 달력",
+    description:
+      "교대근무를 하는 커플을 위한 공유 달력 앱입니다. 두 사람의 근무를 한 칸에 겹쳐 같이 쉬는 날을 찾아 주고, 근무표 사진을 올리면 AI가 내 이름 줄을 찾아 한 달 근무를 채웁니다. 홈 화면 위젯과 Apple Watch 앱까지 혼자 기획하고 만들어 2026년 11월 App Store에 출시했습니다.",
+    techStack: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Claude API",
+      "Swift",
+      "WidgetKit",
+    ],
+    github: null,
+    demo: "https://apps.apple.com/kr/app/id6831926286",
+    demoLabel: "App Store",
+    screenshot: "/couple-duty.webp",
+    category: "Mobile",
+    icon: Smartphone,
+  },
+  {
     title: "개발자의 타자 연습",
     description:
-      "개발 용어를 치면 그 개념이 그림으로 움직이는 타자 연습 사이트입니다. 자료구조·알고리즘·OS·네트워크·DB·SW 공학·보안 용어 140개를 한글·영어로 칠 수 있고, 용어마다 막대·셀·그래프·타임라인·메시지 5가지 템플릿으로 동작을 보여 줍니다. 한글은 자모 단위로 입력을 판정하고, 검색 유입을 위해 용어별 정적 페이지를 빌드 때 생성합니다.",
+      "한글과 영어 자리연습, 낱말, 짧은 글, 1분 타수 테스트를 모두 갖춘 타자 연습 사이트입니다. 알고리즘·자료구조 코드 41개를 Python, Java, JavaScript로 따라 칠 수 있고, 개발 용어 140개는 동작 원리를 애니메이션으로 보며 익힐 수 있습니다. 검색 유입을 위해 용어와 코드별 정적 페이지를 빌드 시 생성합니다.",
     techStack: [
       "Svelte 5",
       "Vite",
@@ -43,7 +62,7 @@ const sideProjects: SideProject[] = [
     github: null,
     demo: "https://type.whybusyy.com",
     demoLabel: "type.whybusyy.com",
-    screenshot: "/whybusyy-type.webp",
+    screenshot: "/type-code.webp",
     category: "Web Service",
     icon: Keyboard,
   },
