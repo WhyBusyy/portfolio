@@ -174,6 +174,18 @@ const sideProjects: SideProject[] = [
     category: "Frontend",
     icon: Globe,
   },
+  {
+    title: "픽셀 포트폴리오",
+    description:
+      "서울 골목을 걸어 다니며 프로젝트를 살펴보는 게임형 포트폴리오입니다. 우체국, 약국, 인쇄소 등 12곳에서 문제를 해결하면 거리 모습이 바뀌고, 관련 프로젝트를 자세히 볼 수 있습니다. 건물과 캐릭터는 이미지 파일 없이 Canvas API로 그렸고, 이동과 충돌 처리는 Phaser로, 메뉴와 정보 창은 React로 분리해 구현했습니다. 모바일에서는 가상 조이스틱으로 조작할 수 있습니다.",
+    techStack: ["Phaser 4", "Next.js", "React", "TypeScript", "Tailwind CSS"],
+    github: "https://github.com/WhyBusyy/whybusyy-pixel-portfolio",
+    demo: "https://pixel.whybusyy.com",
+    demoLabel: "pixel.whybusyy.com",
+    screenshot: "/pixel-portfolio.webp",
+    category: "Web Game",
+    icon: Gamepad2,
+  },
 ];
 
 interface OssContribution {
