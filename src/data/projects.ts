@@ -1,4 +1,5 @@
 import { ProjectData } from "@/types/project";
+import { byLatest } from "@/utils/period";
 
 export const projects: ProjectData[] = [
   // ─── 품질 · 자동화 ───
@@ -65,6 +66,7 @@ export const projects: ProjectData[] = [
           "전체 테스트를 순차 실행하면 PR 피드백이 늦고, 테스트 전용 환경이 놀면서도 계속 비용을 쓰는 구조",
         after: [
           "워커 3 병렬 + 빌드 해시 스킵 + 빌드 병렬화로 Warm Cache 기준 8~12분까지 단축",
+          "이후 CI 실행 기록을 단계별로 분석해 병목을 찾고, 빌드 산출물 캐시를 적용해 Integration 단계 실행 시간을 약 63% 단축",
           "테스트 전용 실행 환경을 상시 가동하지 않고 필요한 시점에만 기동·종료하도록 운용",
         ],
       },
@@ -85,6 +87,51 @@ export const projects: ProjectData[] = [
         change: null,
         label: "AI 생성 테스트의 데이터 변조 차단",
       },
+    ],
+  },
+  {
+    slug: "test-environment",
+    title: "티켓별 테스트 환경 자동화",
+    company: "주식회사 루멘테라",
+    period: "2026년 7월",
+    role: "Developer",
+    techStack: [
+      "GitHub Actions",
+      "Terraform",
+      "AWS EC2",
+      "Docker",
+      "PostgreSQL",
+      "Slack API",
+    ],
+    overview: {
+      lead: "개발자가 맡은 작업을 독립적으로 테스트할 수 있도록, 티켓별 전용 환경을 버튼 하나로 생성하는 구조를 구축했습니다.",
+      detail:
+        "개발자마다 맡은 기능이 많고 서로 영향을 주는 변경이 잦았지만, 테스트 환경은 하나뿐이었습니다. 여러 작업이 한 환경에 섞이면 문제의 원인을 파악하기 어려워, QA를 원활하게 진행하려면 작업별로 분리된 환경이 필요했습니다. 티켓별 전용 환경의 생성과 종료를 자동화했고, 데이터 준비 시간과 인프라 비용도 함께 줄였습니다.",
+    },
+    screenshots: [],
+    challenges: [
+      {
+        title: "단일 테스트 환경 공유로 인한 간섭",
+        before:
+          "여러 작업을 한 환경에서 테스트해, 다른 작업의 변경 사항이 테스트 결과에 영향을 줌",
+        after: [
+          "티켓별 전용 환경을 생성·종료하고 상태를 확인하는 GitHub Actions 워크플로 구축",
+          "별도 권한이나 인프라 지식 없이 버튼 하나로 약 5분 만에 환경 생성",
+        ],
+      },
+      {
+        title: "환경 유지에 드는 시간과 비용",
+        before: "환경을 작업별로 나누면 데이터 준비 시간과 인프라 비용이 함께 늘어나는 문제",
+        after: [
+          "테스트 데이터 준비를 자동화해 소요 시간을 약 63% 단축",
+          "사용하지 않는 시간에는 자동으로 중지해 비용을 기존의 약 3분의 1 수준으로 절감",
+        ],
+      },
+    ],
+    metrics: [
+      { value: "약 5분", change: "버튼 한 번", label: "티켓 전용 환경 생성" },
+      { value: "약 63%", change: null, label: "테스트 데이터 준비 시간 단축" },
+      { value: "약 1/3", change: null, label: "테스트 환경 비용" },
     ],
   },
   {
@@ -150,45 +197,78 @@ export const projects: ProjectData[] = [
     slug: "meeting-notifier-bot",
     title: "사내 회의 알림 봇",
     company: "주식회사 루멘테라",
-    period: "2026년 5월",
+    period: "2026년 5월 · 10월",
     role: "Developer",
-    techStack: ["Node.js", "Slack Web API", "node-cron", "Luxon", "PM2"],
+    techStack: ["Node.js", "Slack API", "Notion API", "node-cron", "Luxon", "PM2"],
     overview: {
-      lead: "잦은 내부 회의에서 참여 여부를 매번 수동으로 확인해야 하던 불편을, 전 구성원 대상 자동 알림 봇으로 해결했습니다.",
+      lead: "회의 일정을 참여자에게 자동으로 알려 주는 사내 Slack 봇입니다. 노션 DB 접근 권한이 없어 Slack 메시지를 활용해 우선 구현했고, 실용성을 인정받아 권한을 받은 뒤 노션 DB와 직접 연동했습니다.",
       detail:
-        "노션 연동이 Slack 채널에 올리는 회의 요청 메시지를 파싱해, 참여자 이름을 Slack 사용자와 매칭하고, 회의 10분 전·시작 시점에 참여자에게 개인 DM을 보냅니다. 평일 오전 9시에는 당일 회의 일정을 채널에 일괄 안내합니다. 개발 대상이 아닌 전사 구성원의 회의 참여 경험을 개선한 사내 편의 자동화입니다.",
+        "사내 회의가 잦아 Slack에 올라오는 공지만으로는 당일 참석할 회의를 파악하기 어려웠습니다. 회의 일정은 노션 DB에서 관리하고 있었지만 접근 권한이 없었습니다. 그래서 노션 연동으로 Slack 채널에 게시되는 회의 메시지를 분석해 참여자에게 알림을 보내는 기능을 먼저 개발했습니다. 이후 실용성을 인정받아 노션 DB 권한을 받았고, DB를 직접 조회하도록 개선해 알림의 정확도를 높였습니다. Slack에서 회의를 등록·수정·삭제하는 기능도 추가했습니다.",
     },
     screenshots: [],
+    decisions: [
+      {
+        question: "노션 DB 권한 없이 회의 알림을 어떻게 구현할 것인가",
+        basis:
+          "회의 일정이 있는 노션 DB에는 접근 권한이 없었지만, 노션에 회의가 등록되면 Slack 채널에 메시지가 자동으로 게시되고 있었습니다.",
+        options: [
+          {
+            label: "Slack 메시지를 분석해 우선 구현",
+            verdict: "채택",
+            reason:
+              "추가 권한 없이 바로 개발할 수 있고, 메시지에서 회의 일시와 참여자 정보를 얻을 수 있었습니다.",
+          },
+          {
+            label: "권한을 받은 뒤 노션 DB로 구현",
+            verdict: "기각",
+            reason:
+              "일정을 더 정확하게 가져올 수 있지만, 권한을 받기 전까지는 개발을 시작할 수 없었습니다.",
+          },
+        ],
+        outcome:
+          "우선 구현한 기능의 실용성을 인정받아 노션 DB 권한을 받았고, 일정 조회 방식을 Slack 메시지 분석에서 노션 DB 직접 조회로 전환했습니다.",
+      },
+    ],
     challenges: [
       {
-        title: "참여 여부를 매번 수동으로 확인해야 하던 문제",
+        title: "회의 일정을 각자 확인해야 하는 불편",
         before: [
-          "회의가 잦고 Slack에 게시되지만 건수가 많아 당일 회의·참여자를 한눈에 파악하기 어려움",
-          "확인이 개인 책임에 의존해 회의 누락·지각 발생",
+          "회의 공지가 많아 당일 참석할 회의를 한눈에 파악하기 어려움",
+          "개인이 직접 확인해야 해 회의를 놓치거나 늦는 경우 발생",
         ],
         after: [
-          "노션이 올린 회의 메시지를 파싱해 참여자 이름을 Slack ID로 매칭 (별칭·부분일치·멘션 토큰 대응)",
-          "회의 10분 전·시작 시점에 참여자 개인 DM 자동 발송, 평일 09시엔 당일 일정 채널 일괄 안내",
+          "회의 메시지에서 일시와 참여자를 추출하고, 참여자 이름을 Slack 계정과 매칭 (별칭·부분 일치·멘션 대응)",
+          "회의 10분 전과 시작 시각에 참여자에게 개인 메시지 발송, 평일 오전 9시에는 당일 회의 일정을 채널에 안내",
         ],
       },
       {
-        title: "무인 상시 운영의 안정성 확보",
+        title: "노션에서 변경한 일정이 반영되지 않는 문제",
         before:
-          "일회성 스크립트로는 회의 일정 변경·중복이나 장시간 구동 시 신뢰성을 확보하기 어려움",
+          "Slack 메시지를 기준으로 알림을 보내, 노션에서 직접 변경하거나 취소한 회의는 반영되지 않음",
         after: [
-          "상태 영속화 + 제목·시간 기준 dedup, 시간 변경 시 최신 메시지로 자동 교체",
-          "공휴일 스킵(공공 API), 매칭 실패 시 관리자 알림, 헬스체크 HTTP 엔드포인트, PM2 상시 구동",
+          "노션 DB를 주기적으로 조회해 시간 변경, 취소, 참여자 변경을 감지하고 참여자에게 알림 발송",
+          "Slack에서 회의를 등록·수정·삭제하는 기능을 추가해, 노션에 접속하지 않고도 회의 관리 가능",
+        ],
+      },
+      {
+        title: "안정적인 상시 운영",
+        before:
+          "단순 스크립트로는 중복 알림과 일정 변경을 처리하기 어렵고, 장시간 실행 시 안정성을 확보하기 어려움",
+        after: [
+          "알림 상태를 저장하고 회의 제목과 시간을 기준으로 중복 발송 방지",
+          "공휴일에는 알림을 보내지 않고, 참여자 매칭에 실패하면 관리자에게 알림",
+          "헬스체크 엔드포인트와 PM2로 상시 실행 상태 유지",
         ],
       },
     ],
     metrics: [
-      { value: "전사", change: null, label: "구성원 회의 참여 알림 자동화" },
+      { value: "전사", change: null, label: "구성원 대상 회의 알림 자동화" },
       {
-        value: "10분 전·시작",
-        change: null,
-        label: "참여자 개인 DM 자동 발송",
+        value: "노션 DB 연동",
+        change: "Slack 메시지 분석 → DB 직접 조회",
+        label: "일정 변경·취소 자동 감지",
       },
-      { value: "무인 상시", change: null, label: "dedup·공휴일·헬스체크 + PM2 구동" },
+      { value: "등록·수정·삭제", change: null, label: "Slack에서 회의 관리" },
     ],
   },
 
@@ -414,7 +494,7 @@ export const projects: ProjectData[] = [
     slug: "performance-optimization",
     title: "프론트엔드 성능 최적화",
     company: "주식회사 루멘테라",
-    period: "2025년 상반기",
+    period: "2025년 상반기 · 2026년 10월",
     role: "Frontend Developer",
     techStack: [
       "Next.js",
@@ -449,6 +529,13 @@ export const projects: ProjectData[] = [
         before: "원본 사이즈 이미지가 그대로 로드되어 LCP 점수 저하",
         after: "Next.js Image + WebP 변환 + lazy loading 적용으로 LCP 개선",
       },
+      {
+        title: "최적화되지 않은 GIF 이미지",
+        before:
+          "팝업에 사용하는 GIF가 이미지 최적화 대상에서 제외돼, 요청마다 원본이 그대로 전송됨",
+        after:
+          "업로드 시 GIF를 애니메이션 WebP로 자동 변환하고 CDN에서 직접 서빙하도록 변경해, 이미지 용량 약 83% 감소",
+      },
     ],
     metrics: [
       {
@@ -470,7 +557,7 @@ export const projects: ProjectData[] = [
     slug: "design-system",
     title: "디자인 시스템 구현 및 전면 적용",
     company: "주식회사 루멘테라",
-    period: "2026년 3월 ~ 7월",
+    period: "2026년 3월 ~ 10월",
     role: "Frontend Developer",
     techStack: [
       "Next.js",
@@ -525,6 +612,15 @@ export const projects: ProjectData[] = [
         after: [
           "UI 수정 시 따라야 할 정합 규칙을 코드베이스 문서에 명시: 공용 컴포넌트 우선 재사용, Semantic Token 우선, 팔레트·색상 코드 직접 지정 금지, 타이포는 정해진 체계 사용",
           "토큰 정의 위치와 Tailwind 매핑 위치를 함께 적어 찾아갈 수 있게 함",
+        ],
+      },
+      {
+        title: "앱별로 중복 구현된 컴포넌트",
+        before:
+          "앱마다 Tailwind 버전이 달라 같은 컴포넌트를 재사용하기 어려움",
+        after: [
+          "공용 라이브러리로 분리해, 여러 앱에서 버전 업데이트만으로 같은 컴포넌트를 사용하도록 구성",
+          "클래스 prefix로 앱 스타일과의 충돌을 방지하고 테스트로 검증, Tailwind 3·4 모두 지원",
         ],
       },
     ],
@@ -609,7 +705,7 @@ export const projects: ProjectData[] = [
     slug: "cms-development",
     title: "자체 CMS 구축",
     company: "주식회사 루멘테라",
-    period: "2026년 1월",
+    period: "2026년 1월 · 10월",
     role: "Fullstack Developer",
     techStack: [
       "Next.js",
@@ -663,6 +759,13 @@ export const projects: ProjectData[] = [
         before: "백엔드 인력이 부족한 환경에서 CMS 전체를 구축해야 하는 상황",
         after:
           "NestJS 기반 RESTful API를 직접 설계·구현하여 프론트엔드와 백엔드를 1개월 내 완성",
+      },
+      {
+        title: "CMS 적용 범위 확장",
+        before:
+          "일부 콘텐츠는 CMS로 관리하지 못해 개발자가 직접 수정해야 하는 상태",
+        after:
+          "약관과 광고 등으로 관리 범위를 넓혀 운영팀이 직접 처리할 수 있도록 확장",
       },
     ],
     metrics: [
@@ -758,10 +861,13 @@ export function getProjectBySlug(slug: string): ProjectData | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+/** 상세 페이지의 이전·다음도 목록과 같은 순서를 따른다 */
+const ordered = [...projects].sort(byLatest);
+
 export function getAdjacentProjects(slug: string) {
-  const index = projects.findIndex((p) => p.slug === slug);
+  const index = ordered.findIndex((p) => p.slug === slug);
   return {
-    prev: index > 0 ? projects[index - 1] : null,
-    next: index < projects.length - 1 ? projects[index + 1] : null,
+    prev: index > 0 ? ordered[index - 1] : null,
+    next: index < ordered.length - 1 ? ordered[index + 1] : null,
   };
 }

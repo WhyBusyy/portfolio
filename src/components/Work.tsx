@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { byLatest } from "@/utils/period";
 
 const careerData = [
     {
@@ -25,6 +26,13 @@ const careerData = [
               slug: "qa-automation-bot" as string | null,
             },
             {
+              title: "티켓별 테스트 환경 자동화",
+              period: "2026년 7월",
+              description:
+                "개발자가 맡은 작업을 독립적으로 테스트할 수 있도록, 티켓별 전용 환경을 버튼 하나로 약 5분 만에 생성하는 구조 구축. 데이터 준비 시간 약 63% 단축, 비용 약 3분의 1로 절감 (GitHub Actions · Terraform)",
+              slug: "test-environment" as string | null,
+            },
+            {
               title: "브랜치 동기화 자동화 CI",
               period: "2026년 6월",
               description:
@@ -40,9 +48,9 @@ const careerData = [
             },
             {
               title: "사내 회의 알림 봇",
-              period: "2026년 5월",
+              period: "2026년 5월 · 10월",
               description:
-                "노션이 Slack에 올린 회의 메시지를 파싱해 참여자에게 10분 전·시작 시 개인 DM, 평일 오전 당일 일정을 일괄 안내하는 전 구성원 대상 편의 자동화 (Node.js)",
+                "회의 일정을 참여자에게 자동으로 알려 주는 Slack 봇. 노션 DB 권한이 없어 Slack 메시지를 분석하는 방식으로 우선 구현했고, 실용성을 인정받아 권한을 받은 뒤 DB를 직접 연동. 이후 Slack에서 회의를 등록·수정·삭제하는 기능까지 확장 (Node.js)",
               slug: "meeting-notifier-bot" as string | null,
             },
           ],
@@ -59,14 +67,14 @@ const careerData = [
             },
             {
               title: "WYSIWYG 에디터 마이그레이션",
-              period: "2026년 3월",
+              period: "2026년 3월 · 7월",
               description:
                 "CKEditor에서 Tiptap 에디터로 마이그레이션하여 패키지 크기 2.5GB → 3MB, 운영 배포 시간 약 50% 단축 (12분 → 6분) (Frontend)",
               slug: "editor-migration" as string | null,
             },
             {
               title: "프론트엔드 성능 최적화",
-              period: "2025년 상반기",
+              period: "2025년 상반기 · 2026년 10월",
               description:
                 "코드 스플리팅·메모이제이션 등 프론트엔드 최적화로 초기 로딩 전방위 개선, 현재 데스크톱 실측 초기 렌더 0.6s·메인스레드 블로킹 10ms 수준 (Frontend)",
               slug: "performance-optimization" as string | null,
@@ -77,8 +85,22 @@ const careerData = [
           label: "제품 개발",
           items: [
             {
+              title: "B2B 상품 분류 자동화",
+              period: "2026년 8월 ~ 10월",
+              description:
+                "의약품 데이터를 분석해 반복되던 상품 분류 작업을 자동화하고, 신규 상품의 88%를 자동으로 처리 (Fullstack)",
+              slug: null as string | null,
+            },
+            {
+              title: "제휴 카드결제 서비스 연동 화면",
+              period: "2026년 10월",
+              description:
+                "제휴사와 연동해 약국이 월세를 카드로 결제할 수 있는 서비스의 신청·결제 화면을 구현. 결제 대기·실패·팝업 차단 등 예외 상황 처리 (Frontend)",
+              slug: null as string | null,
+            },
+            {
               title: "디자인 시스템 구현 및 전면 적용",
-              period: "2026년 3월 ~ 7월",
+              period: "2026년 3월 ~ 10월",
               description:
                 "페이지·컴포넌트마다 적용된 스타일 기준이 달랐던 상태에서, 디자인 측이 정의한 토큰 체계를 코드로 구현하고 따로 마크업된 요소를 공용 컴포넌트로 대체한 뒤 정합 규칙을 만들어 유지보수 기준을 세움 (Frontend)",
               slug: "design-system" as string | null,
@@ -92,7 +114,7 @@ const careerData = [
             },
             {
               title: "자체 CMS 구축",
-              period: "2026년 1월",
+              period: "2026년 1월 · 10월",
               description:
                 "프론트엔드와 백엔드 전 과정을 1개월 만에 단독 개발한 자체 CMS 구축을 통한 운영 효율 및 개발 생산성 개선 (Fullstack)",
               slug: "cms-development" as string | null,
@@ -150,10 +172,16 @@ const careerData = [
 type Item = { title: string; period: string; description: string; slug: string | null };
 
 const career = careerData[0];
+/** 프로젝트는 최근에 작업한 순서로, 상시 업무는 그 뒤에 따로 보여 준다 */
+const PROJECTS: Item[] = career.tracks.flatMap((t) => t.items).sort(byLatest);
+const ONGOING: Item[] = [...career.ongoing].sort(byLatest);
 const TABS: { label: string; items: Item[] }[] = [
-  { label: "전체", items: [...career.tracks.flatMap((t) => t.items), ...career.ongoing] },
-  ...career.tracks.map((t) => ({ label: t.label.replace(" · ", "·"), items: t.items })),
-  { label: "진행 중", items: career.ongoing },
+  { label: "전체", items: [...PROJECTS, ...ONGOING] },
+  ...career.tracks.map((t) => ({
+    label: t.label.replace(" · ", "·"),
+    items: [...t.items].sort(byLatest),
+  })),
+  { label: "진행 중", items: ONGOING },
 ];
 
 /** 한 줄: 평소엔 제목·기간만, 누르면 설명과 상세 링크가 펼쳐진다 */
@@ -262,13 +290,19 @@ export default function Work() {
 
         {/* 접히는 목록: 마우스를 올린 줄만 또렷하게 */}
         <ul role="tabpanel" className="group/list mt-6 max-w-4xl">
-          {items.map((item) => (
-            <Row
-              key={item.title}
-              item={item}
-              open={openTitle === item.title}
-              onToggle={() => setOpenTitle((cur) => (cur === item.title ? null : item.title))}
-            />
+          {items.map((item, i) => (
+            <Fragment key={item.title}>
+              {tab === 0 && i === PROJECTS.length && (
+                <li className="pb-2 pt-10 text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  상시 업무
+                </li>
+              )}
+              <Row
+                item={item}
+                open={openTitle === item.title}
+                onToggle={() => setOpenTitle((cur) => (cur === item.title ? null : item.title))}
+              />
+            </Fragment>
           ))}
         </ul>
       </div>
