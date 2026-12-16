@@ -248,3 +248,97 @@ export function MatchingFragment({ active }: { active: boolean }) {
     </Window>
   );
 }
+
+/* ─── 6. 테스트 환경: 티켓마다 전용 환경이 따로 뜬다 ─── */
+export function TestEnvFragment({ active }: { active: boolean }) {
+  const rows = [
+    { ticket: "티켓 A", work: "검색 필터 추가", state: "테스트 가능", on: true },
+    { ticket: "티켓 B", work: "알림 화면 개선", state: "테스트 가능", on: true },
+    { ticket: "티켓 C", work: "목록 정렬 변경", state: "생성 중", on: true },
+    { ticket: "티켓 D", work: "문구 수정", state: "종료됨", on: false },
+  ];
+  return (
+    <Window title="티켓별 테스트 환경">
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-slate-600 dark:text-slate-400">버튼 하나로 약 5분 만에 생성</span>
+        <span className="rounded-md bg-blue-600 px-3 py-1 text-[12px] font-semibold text-white">환경 생성</span>
+      </div>
+      <ul className="mt-3 divide-y divide-slate-200/80 dark:divide-white/[0.06]">
+        {rows.map((r, i) => (
+          <Reveal key={r.ticket} show={active} index={i}>
+            <li className="flex items-center justify-between py-2.5 text-sm">
+              <span className="text-slate-700 dark:text-slate-200">
+                {r.ticket}
+                <span className="ml-2 text-xs text-slate-600 dark:text-slate-400">{r.work}</span>
+              </span>
+              <span
+                className={`text-xs font-semibold ${
+                  r.on ? "text-blue-700 dark:text-blue-300" : "text-slate-600 dark:text-slate-400"
+                }`}
+              >
+                {r.state}
+              </span>
+            </li>
+          </Reveal>
+        ))}
+      </ul>
+      <Reveal show={active} index={4}>
+        <div className="mt-4 flex items-baseline justify-between border-t border-slate-100 pt-4 dark:border-white/[0.06]">
+          <span className="text-sm text-slate-600 dark:text-slate-300">테스트 환경 비용</span>
+          <span className="text-sm font-semibold tabular-nums text-blue-700 dark:text-blue-300">기존의 약 3분의 1</span>
+        </div>
+      </Reveal>
+    </Window>
+  );
+}
+
+/* ─── 7. 디자인 시스템: 토큰이 공용 컴포넌트로 이어진다 ─── */
+export function DesignSystemFragment({ active }: { active: boolean }) {
+  const tokens = [
+    { name: "primary", color: "bg-blue-600" },
+    { name: "surface", color: "bg-blue-100 dark:bg-blue-300/30" },
+    { name: "text", color: "bg-slate-900 dark:bg-white" },
+    { name: "border", color: "bg-slate-300 dark:bg-white/30" },
+  ];
+  return (
+    <Window title="디자인 토큰 · 공용 컴포넌트">
+      <p className="text-xs text-slate-600 dark:text-slate-400">역할별 Semantic Token</p>
+      <Reveal show={active} index={0}>
+        <div className="mt-3 grid grid-cols-4 gap-3">
+          {tokens.map((t) => (
+            <div key={t.name}>
+              <div className={`h-9 rounded-md ${t.color}`} />
+              <p className="mt-1.5 text-[11px] text-slate-600 dark:text-slate-400">{t.name}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      <p className="mt-5 text-xs text-slate-600 dark:text-slate-400">같은 토큰을 쓰는 공용 컴포넌트</p>
+      <Reveal show={active} index={1}>
+        <div className="mt-3 flex flex-wrap items-center gap-2.5 text-[12px] font-semibold">
+          <span className="rounded-md bg-blue-600 px-3 py-1.5 text-white">버튼</span>
+          <span className="rounded-md border border-slate-300 px-3 py-1.5 text-slate-700 dark:border-white/20 dark:text-slate-200">
+            버튼
+          </span>
+          <span className="rounded-full bg-blue-100 px-2.5 py-1 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">
+            뱃지
+          </span>
+          <span className="flex items-center gap-1.5 font-normal text-slate-700 dark:text-slate-200">
+            <span className="flex h-4 w-4 items-center justify-center rounded bg-blue-600">
+              <Check className="h-3 w-3 text-white" aria-hidden="true" />
+            </span>
+            체크박스
+          </span>
+          <span className="border-b-2 border-blue-600 px-1 py-1 text-blue-700 dark:text-blue-300">탭</span>
+        </div>
+      </Reveal>
+      <Reveal show={active} index={2}>
+        <div className="mt-5 flex items-baseline justify-between border-t border-slate-100 pt-4 dark:border-white/[0.06]">
+          <span className="text-sm text-slate-600 dark:text-slate-300">적용 범위</span>
+          <span className="text-sm font-semibold text-blue-700 dark:text-blue-300">전체 페이지</span>
+        </div>
+      </Reveal>
+    </Window>
+  );
+}

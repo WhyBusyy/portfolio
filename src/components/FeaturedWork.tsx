@@ -6,9 +6,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   CmsFragment,
+  DesignSystemFragment,
   EditorFragment,
   MatchingFragment,
   QaFragment,
+  TestEnvFragment,
 } from "./featured/fragments";
 
 /** 문구는 프로젝트 상세와 Decisions 에 이미 공개된 내용만 줄여 쓴다. */
@@ -34,6 +36,30 @@ const CASES = [
     scale: "프론트엔드·백엔드 1개월 단독 개발",
     proposed: true,
     Fragment: CmsFragment,
+  },
+  {
+    slug: "design-system",
+    track: "제품 개발",
+    title: "디자인 시스템 구현 및 전면 적용",
+    decision:
+      "디자인 측이 정의한 토큰 체계를 코드로 구현하고, 화면마다 따로 만든 요소를 공용 컴포넌트로 대체했습니다.",
+    metric: "전체 페이지에 같은 기준 적용, 정합 규칙 문서화",
+    scale: "여러 앱에서 함께 쓰는 공용 라이브러리로 분리",
+    proposed: true,
+    linkLabel: "작업 과정 보기",
+    Fragment: DesignSystemFragment,
+  },
+  {
+    slug: "test-environment",
+    track: "품질 · 자동화",
+    title: "티켓별 테스트 환경 자동화",
+    decision:
+      "여러 작업이 한 환경에 섞이지 않도록, 티켓별 전용 환경의 생성과 종료를 자동화했습니다.",
+    metric: "버튼 하나로 약 5분 만에 전용 환경 생성",
+    scale: "데이터 준비 시간 약 63% 단축, 비용은 기존의 약 3분의 1",
+    proposed: true,
+    linkLabel: "작업 과정 보기",
+    Fragment: TestEnvFragment,
   },
   {
     slug: "qa-automation-bot",
@@ -101,7 +127,7 @@ export default function FeaturedWork() {
   const heading = (
     <>
       {/* 부제 없음: 아래 항목(트랙·제목·판단 한 줄)이 섹션 설명을 대신한다 */}
-      <h2 id="featured-title" className="section-title mb-10">
+      <h2 id="featured-title" className="section-title mb-10 lg:mb-6">
         Selected Work
       </h2>
     </>
@@ -120,7 +146,7 @@ export default function FeaturedWork() {
         style={{ height: `${CASES.length * STEP_VH + 100}vh` }}
       >
         {/* 위쪽 기준으로 고정: 펼침 높이가 사례마다 달라도 제목·목록이 움직이지 않는다 */}
-        <div className="sticky top-0 flex h-screen items-start pt-[14vh]">
+        <div className="sticky top-0 flex h-screen items-start pt-[max(4.5rem,10vh)]">
           <div className="container-max-width w-full">
             <div className="grid grid-cols-[5fr_6fr] items-start gap-16">
               <div>
@@ -131,7 +157,7 @@ export default function FeaturedWork() {
                     return (
                       <li key={c.slug}>
                         <div
-                          className={`border-l-2 py-3 pl-5 transition-colors motion-reduce:transition-none ${
+                          className={`border-l-2 py-2 pl-5 [@media(max-height:700px)]:py-1 transition-colors motion-reduce:transition-none ${
                             on
                               ? "border-slate-900 dark:border-white"
                               : "border-slate-200 dark:border-white/[0.1]"
@@ -176,7 +202,7 @@ export default function FeaturedWork() {
                             }`}
                           >
                             <div className="overflow-hidden">
-                              <div className="pl-8 pt-3">
+                              <div className="pl-8 pt-2">
                                 <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                                   {c.decision}
                                 </p>
@@ -191,7 +217,7 @@ export default function FeaturedWork() {
                                   tabIndex={on ? 0 : -1}
                                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
                                 >
-                                  의사결정 과정 보기
+                                  {c.linkLabel ?? "의사결정 과정 보기"}
                                   <ArrowUpRight
                                     className="h-4 w-4"
                                     aria-hidden="true"
@@ -209,7 +235,7 @@ export default function FeaturedWork() {
 
               {/* 오른쪽: 사례별 UI 조각을 한 칸에 겹쳐 두고 활성 것만 보이게 (높이 고정) */}
               <div>
-                <div className="grid pt-[7.5rem]">
+                <div className="grid pt-24">
                   {CASES.map(({ slug, Fragment }, i) => (
                     <div
                       key={slug}
@@ -245,6 +271,7 @@ export default function FeaturedWork() {
                 metric,
                 scale,
                 proposed,
+                linkLabel,
                 Fragment,
               },
               i,
@@ -272,7 +299,7 @@ export default function FeaturedWork() {
                     href={`/projects/${slug}`}
                     className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-slate-900 dark:text-white"
                   >
-                    의사결정 과정 보기
+                    {linkLabel ?? "의사결정 과정 보기"}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
