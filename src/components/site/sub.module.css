@@ -1,0 +1,525 @@
+/* 하위 페이지(프로젝트 상세, 에디터 데모, 없는 주소) 스타일. 색과 카드 재질은 site.module.css 를 쓴다 */
+
+/* ───────── 첫 화면 ───────── */
+.top {
+  position: relative;
+}
+.topDark {
+  background: var(--dark);
+  color: #fff;
+}
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  align-items: start;
+  gap: 72px;
+  padding: 52px calc(var(--px) + 16px) 84px var(--px);
+}
+/* 아래 큰 제목의 글자 영역이 줄 높이보다 커서 링크를 덮으므로 위로 올린다 */
+.back {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.back:hover {
+  text-decoration-thickness: 3px;
+}
+.hero h1 {
+  margin-top: 26px;
+  font: 400 min(78px, 5.4vw) / 1.1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero h1 small {
+  display: block;
+  margin-top: 16px;
+  font: 700 24px/1.4 "IBM Plex Sans KR", sans-serif;
+  letter-spacing: 0;
+}
+.lead {
+  max-width: 760px;
+  margin-top: 26px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 44px;
+  margin-top: 40px;
+}
+.meta dt {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+.meta dd {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+}
+/* 메인 첫 화면의 팻말처럼 화면 위에서 내려온다 */
+.heroShadow {
+  height: auto;
+  margin-top: -128px;
+}
+.heroCard {
+  --hole-y: 108px;
+  --hole-r: 62px;
+  padding: 208px 30px 44px;
+  transform: rotate(4deg);
+}
+.heroCard svg {
+  width: 82%;
+  height: auto;
+  margin: 0 auto 30px;
+}
+.heroResult {
+  font: 400 38px/1.12 var(--display);
+  letter-spacing: -0.01em;
+}
+.heroNote {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ───────── 본문 ───────── */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: 56px;
+}
+.columns > h2 {
+  font-size: 64px;
+}
+.detail {
+  font-size: 20px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.stack {
+  margin-top: 36px;
+}
+.stack li {
+  padding-block: 8px;
+  font-size: 17px;
+}
+.entry {
+  padding: 26px 0 52px;
+  border-top: 4px solid var(--ink);
+  font-size: 18px;
+  line-height: 1.65;
+}
+.entry:last-child {
+  padding-bottom: 0;
+}
+.entry h3 {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.entry p {
+  text-wrap: pretty;
+}
+.mark {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.markOn {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+.options {
+  margin-top: 26px;
+}
+.options li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ink);
+}
+.options h4 {
+  font-size: 19px;
+  font-weight: 700;
+}
+.options p {
+  margin-top: 4px;
+  font-size: 17px;
+}
+.outcome {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+}
+.beforeAfter {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 36px;
+  margin-top: 22px;
+}
+.beforeAfter p,
+.beforeAfter ul {
+  margin-top: 14px;
+}
+.beforeAfter li {
+  position: relative;
+  padding-left: 18px;
+}
+.beforeAfter li + li {
+  margin-top: 10px;
+}
+.beforeAfter li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+.board {
+  padding: 28px 32px;
+  background: #fff;
+}
+.board + .board {
+  margin-top: 28px;
+}
+
+/* ───────── 결과 ───────── */
+.results {
+  overflow: clip;
+}
+.results h2 {
+  margin-bottom: 44px;
+}
+.resultRail {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.resultCard {
+  min-height: 350px;
+  padding-bottom: 36px;
+}
+.value {
+  font: 400 min(48px, 3.4vw) / 1.12 var(--display);
+  letter-spacing: -0.02em;
+}
+.label {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.label span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ───────── 다른 프로젝트 ───────── */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  padding: 88px var(--px) 104px;
+}
+.pager a:not(:last-child) {
+  padding: 20px 0 26px;
+  border-top: 4px solid var(--ink);
+}
+.pager span {
+  font-size: 16px;
+  font-weight: 500;
+}
+.pager b {
+  display: block;
+  margin-top: 8px;
+  font: 400 min(38px, 2.9vw) / 1.2 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pager a:not(:last-child):hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.pager a:last-child {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 36px;
+}
+
+/* ───────── 에디터 데모 ───────── */
+.demoHero {
+  padding: 40px var(--px) 72px;
+}
+.demoHero h1 {
+  font: 400 min(120px, 11vw) / 1.05 "Anton", sans-serif;
+  letter-spacing: -0.01em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.demoBody {
+  padding-block: 72px 80px;
+}
+.demoBody > h2 {
+  margin-bottom: 28px;
+  font-size: 52px;
+}
+/* 에디터 안의 제목은 사이트 제목 글꼴을 따르지 않는다 */
+.demoBody .editor h2 {
+  font: 700 26px/1.4 "IBM Plex Sans KR", sans-serif;
+  letter-spacing: 0;
+}
+.toggle {
+  margin-top: 24px;
+}
+.code {
+  margin-top: 16px;
+  padding: 20px 24px;
+  overflow: auto;
+  background: var(--ink);
+  color: #fff;
+  font: 400 15px/1.65 ui-monospace, Menlo, monospace;
+}
+.html {
+  max-height: 340px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.onDarkCode {
+  background: #000;
+}
+.demoBody h3 {
+  margin-top: 28px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ───────── 없는 주소 ───────── */
+.missing {
+  min-height: calc(100svh - 80px);
+}
+.missing h1 {
+  font: 400 min(344px, 26vw) / 1 "Anton", sans-serif;
+}
+.missingCard {
+  min-height: 520px;
+}
+.missingCard p {
+  color: var(--red);
+  font: 400 92px/0.95 var(--brush);
+}
+
+/* ───────── 태블릿 ───────── */
+@media (max-width: 1180px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 44px;
+    padding-bottom: 64px;
+  }
+  .hero h1 small {
+    font-size: 20px;
+  }
+  .lead {
+    font-size: 19px;
+  }
+  .heroCard {
+    --hole-y: 96px;
+    --hole-r: 50px;
+    padding: 176px 24px 34px;
+  }
+  .heroResult {
+    font-size: 30px;
+  }
+  .heroNote {
+    font-size: 15px;
+  }
+  .missingCard p {
+    font-size: 70px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .columns > h2 {
+    font-size: 56px;
+  }
+  .resultRail {
+    gap: 24px;
+  }
+}
+
+/* ───────── 휴대폰 ───────── */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 12px 20px 60px;
+  }
+  .hero h1 {
+    margin-top: 14px;
+    font-size: min(44px, 11vw);
+    line-height: 1.14;
+  }
+  .hero h1 small {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+  .lead {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+  .meta {
+    gap: 14px 28px;
+    margin-top: 26px;
+  }
+  .meta dt {
+    font-size: 14px;
+  }
+  .meta dd {
+    font-size: 16px;
+  }
+  .heroShadow {
+    width: 296px;
+    margin: 0 14px 0 auto;
+  }
+  .heroCard {
+    --hole-y: 70px;
+    --hole-r: 42px;
+    padding: 134px 22px 30px;
+  }
+  .heroResult {
+    font-size: 28px;
+  }
+  .columns {
+    gap: 22px;
+  }
+  .columns > h2 {
+    font-size: 40px;
+  }
+  .detail {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .stack {
+    margin-top: 24px;
+  }
+  .stack li {
+    padding-block: 6px;
+    font-size: 15px;
+  }
+  .entry {
+    padding: 18px 0 36px;
+    font-size: 16px;
+  }
+  .entry h3 {
+    font-size: 22px;
+  }
+  .options li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 8px;
+    padding: 16px 0;
+  }
+  .options h4 {
+    font-size: 18px;
+  }
+  .options p {
+    font-size: 16px;
+  }
+  .beforeAfter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .beforeAfter p,
+  .beforeAfter ul {
+    margin-top: 10px;
+  }
+  .board {
+    padding: 16px 12px;
+  }
+  .results h2 {
+    margin-bottom: 20px;
+  }
+  .resultRail {
+    margin-inline: -20px;
+  }
+  /* 카드 세 장 폭 + 간격 + 양쪽 여백 */
+  .resultRail::before {
+    width: 990px;
+  }
+  .resultCard {
+    min-height: 330px;
+  }
+  .value {
+    font-size: 40px;
+  }
+  .label {
+    font-size: 17px;
+  }
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 56px 20px 72px;
+  }
+  .pager b {
+    font-size: 26px;
+  }
+  .pager a:last-child {
+    justify-self: stretch;
+    margin-top: 12px;
+  }
+  .demoHero {
+    padding: 20px 20px 44px;
+  }
+  .demoHero h1 {
+    font-size: 13.4vw;
+  }
+  .demoBody {
+    padding-block: 48px 56px;
+  }
+  .demoBody > h2 {
+    margin-bottom: 18px;
+    font-size: 34px;
+  }
+  .code {
+    padding: 16px;
+    font-size: 13px;
+  }
+  .missing h1 {
+    font-size: 46vw;
+  }
+  .missingCard {
+    min-height: 330px;
+  }
+}

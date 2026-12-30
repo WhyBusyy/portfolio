@@ -31,10 +31,10 @@ export default function DetailPanel({
   const last = items.length - 1;
   const current = active === null ? null : items[active];
   const navBtn =
-    "rounded-md border border-slate-200 dark:border-white/[0.1] p-1.5 text-slate-600 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-white/[0.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500";
+    "grid h-11 w-11 place-items-center rounded bg-[#15120a] text-white disabled:opacity-30";
 
   return (
-    <div className="mt-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] p-4 sm:p-5">
+    <div className="mt-6 border-t-2 border-[#15120a] pt-4">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -58,23 +58,23 @@ export default function DetailPanel({
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="px-1.5 text-xs text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+            className="min-h-11 px-2 text-[15px] font-bold underline underline-offset-4"
           >
             전체 보기
           </button>
         )}
-        <span className="ml-auto text-xs tabular-nums text-slate-500 dark:text-slate-400">
+        <span className="ml-auto text-[15px] tabular-nums text-[#5d5642]">
           {active === null ? countLabel : `${active + 1} / ${items.length}`}
         </span>
       </div>
 
-      <div aria-hidden="true" className="mt-3 grid text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div aria-hidden="true" className="mt-3 grid text-[17px] leading-relaxed">
         <p className={`[grid-area:1/1] ${active === null ? "" : "invisible"}`}>{hint}</p>
         {items.map((it, i) => (
           <p key={it.label} className={`[grid-area:1/1] ${active === i ? "" : "invisible"}`}>
-            <span className="font-semibold text-slate-900 dark:text-white">{it.label}</span>
+            <span className="font-bold">{it.label}</span>
             {it.badge && (
-              <span className="ml-2 rounded px-1.5 py-0.5 text-[11px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300">
+              <span className="ml-2 rounded bg-[#ffc81e] px-2 py-0.5 text-[13px] font-bold">
                 {it.badge}
               </span>
             )}

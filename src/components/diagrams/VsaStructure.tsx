@@ -76,7 +76,7 @@ export default function VsaStructure() {
       <Eyebrow x={ox} y={oy - 12}>
         전: 레이어별로 분산
       </Eyebrow>
-      <rect x={ox} y={oy} width={w} height={130} rx={10} className={`${FILL_MUTED} ${STROKE_BOX}`} strokeWidth={1} />
+      <rect x={ox} y={oy} width={w} height={130} rx={4} className={`${FILL_MUTED} ${STROKE_BOX}`} strokeWidth={1} />
       {FOLDERS.map((f, i) => (
         <Node
           key={f.name}
@@ -106,7 +106,7 @@ export default function VsaStructure() {
         y={oy}
         width={w}
         height={130}
-        rx={10}
+        rx={4}
         className={`${FILL_ACCENT} ${STROKE_ACCENT}`}
         strokeWidth={destState("route") === "active" ? 2 : 1}
       />
@@ -165,9 +165,9 @@ export default function VsaStructure() {
   const title = "VSA 하이브리드: 레이어별 분산 구조와 채택한 구조, 그리고 판단 근거가 된 의존성 전수조사";
 
   return (
-    <div className="my-8">
+    <div>
       {/* 넓은 화면: 전·후 좌우 + 아래 전수조사 */}
-      <Figure title={title} viewBox="0 0 796 420" interactive className="!my-0 hidden sm:block">
+      <Figure title={title} viewBox="0 0 796 420" interactive className="hidden sm:block">
         {before(30, 38, 342)}
         {after(424, 38, 342)}
         {survey(30, 236, 120, 520)}
@@ -177,7 +177,7 @@ export default function VsaStructure() {
       </Figure>
 
       {/* 좁은 화면: 전 → 후 → 전수조사 세로 */}
-      <Figure title={title} viewBox="0 0 350 600" interactive fluid className="!my-0 sm:hidden">
+      <Figure title={title} viewBox="0 0 350 600" interactive fluid className="sm:hidden">
         {before(7, 26, 336)}
         {after(7, 222, 336)}
         {survey(7, 416, 60, 210)}

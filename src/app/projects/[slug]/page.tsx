@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug, getAdjacentProjects } from "@/data/projects";
-import ProjectDetailClient from "./ProjectDetailClient";
+import ProjectDetail from "@/components/project/ProjectDetail";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -43,5 +43,5 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   const { prev, next } = getAdjacentProjects(slug);
 
-  return <ProjectDetailClient project={project} prev={prev} next={next} />;
+  return <ProjectDetail project={project} prev={prev} next={next} />;
 }

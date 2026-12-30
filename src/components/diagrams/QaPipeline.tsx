@@ -110,12 +110,12 @@ export default function QaPipeline() {
   const npos = (i: number) => ({ x: NCOL[i < 4 ? 0 : 1], y: NROW[i % 4] });
 
   return (
-    <div className="my-8">
+    <div>
       <Figure
         title="QA 봇 파이프라인: 변경 감지에서 리포트까지, 그리고 생성물 Validation Gate"
         viewBox="0 0 796 300"
         interactive
-        className="!my-0 hidden sm:block"
+        className="hidden sm:block"
       >
         <Eyebrow x={20} y={26}>
           변경 감지
@@ -140,7 +140,7 @@ export default function QaPipeline() {
         <g opacity={arrowDim(4) ? 0.35 : 1} style={{ transition: "opacity 300ms" }}>
           <path
             d={`M ${x(3) + W / 2} ${R1 + H} V ${R1 + H + 26} H ${x(0) + W / 2} V ${R2 - 8}`}
-            className="fill-none stroke-slate-300 dark:stroke-white/25"
+            className="fill-none stroke-[#15120a]"
             strokeWidth={1.4}
           />
         </g>
@@ -173,7 +173,7 @@ export default function QaPipeline() {
         viewBox="0 0 340 350"
         interactive
         fluid
-        className="!my-0 sm:hidden"
+        className="sm:hidden"
       >
         <Eyebrow x={NCOL[0]} y={16}>
           변경 감지
@@ -203,7 +203,7 @@ export default function QaPipeline() {
         <g opacity={arrowDim(4) ? 0.35 : 1} style={{ transition: "opacity 300ms" }}>
           <path
             d={`M ${NCOL[0] + NW} ${NROW[3] + NH / 2} H 170 V 30 H ${NCOL[1] + NW / 2} V ${NROW[0] - 8}`}
-            className="fill-none stroke-slate-300 dark:stroke-white/25"
+            className="fill-none stroke-[#15120a]"
             strokeWidth={1.4}
           />
         </g>

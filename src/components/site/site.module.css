@@ -1,0 +1,1178 @@
+/*
+ * 사이트 공통 스타일과 메인 페이지("Why so busyy?") 스타일. 하위 페이지 전용은 sub.module.css.
+ * 화면 구간: 1181px 이상(시안 PC) / 761~1180px(태블릿) / 760px 이하(시안 휴대폰).
+ * 종이·잉크 질감은 카드와 기술 태그에만 쓴다. 배경은 평평한 색으로 둔다.
+ */
+
+.page {
+  --yellow: #ffc81e;
+  --ink: #15120a;
+  --dark: #1d1910;
+  --red: #d42a12;
+  --muted: #5d5642;
+  --display: "Black Han Sans", sans-serif;
+  --brush: "East Sea Dokdo", cursive;
+  /* 넓은 화면에서도 내용은 1440px 안에 두고, 배경색과 봉만 끝까지 간다 */
+  --px: max(56px, calc((100vw - 1440px) / 2 + 56px));
+  position: relative;
+  overflow: clip;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: "IBM Plex Sans KR", sans-serif;
+  line-height: normal;
+  word-break: keep-all;
+}
+.page section {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ───────── 상단 메뉴 ───────── */
+.bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 20px var(--px);
+}
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  gap: 28px;
+}
+.nav a {
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 500;
+  text-underline-offset: 5px;
+}
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.15s ease-out;
+}
+.button:active {
+  transform: scale(0.96);
+}
+.outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* ───────── 종이 카드 ───────── */
+/* 그림자는 바깥 요소에, 찢긴 외곽선은 ::before 에 둔다. */
+.shadow {
+  height: 100%;
+  filter: drop-shadow(0 2px 1px rgba(21, 18, 10, 0.22))
+    drop-shadow(0 16px 18px rgba(21, 18, 10, 0.3));
+}
+.onDark .shadow {
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 18px 18px rgba(0, 0, 0, 0.75));
+}
+.paper {
+  position: relative;
+  isolation: isolate;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14px;
+  background:
+    linear-gradient(
+      97deg,
+      rgba(0, 0, 0, 0.07),
+      rgba(0, 0, 0, 0) 9%,
+      rgba(255, 255, 255, 0.1) 38%,
+      rgba(0, 0, 0, 0) 62%,
+      rgba(0, 0, 0, 0.02) 88%,
+      rgba(0, 0, 0, 0.09)
+    ),
+    linear-gradient(
+      rgba(0, 0, 0, 0.05),
+      rgba(0, 0, 0, 0) 7%,
+      rgba(0, 0, 0, 0) 90%,
+      rgba(0, 0, 0, 0.08)
+    ),
+    url(/home/paper.webp) 0 0 / 420px,
+    linear-gradient(var(--sheet), var(--sheet));
+}
+/* 큰 글씨와 그림 위의 옅은 잉크 빠짐 */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  background: var(--wear) 0 0 / 400px;
+  mix-blend-mode: var(--blend);
+  mask: radial-gradient(
+    circle at 50% calc(var(--hole-y) - 7px),
+    transparent calc(var(--hole-r) + 5px),
+    #000 calc(var(--hole-r) + 7px)
+  );
+}
+.white {
+  --sheet: #fff;
+  --wear: url(/home/ink-w.webp);
+  --grain: url(/home/inkd-w.webp);
+  --blend: lighten;
+  color: var(--ink);
+}
+.yellow {
+  --sheet: var(--yellow);
+  --wear: url(/home/ink-y.webp);
+  --grain: url(/home/inkd-y.webp);
+  --blend: lighten;
+  color: var(--ink);
+}
+.black {
+  --sheet: var(--ink);
+  --wear: url(/home/ink-k.webp);
+  --grain: url(/home/inkd-k.webp);
+  --blend: darken;
+  color: #fff;
+}
+/* 작은 글씨는 더 촘촘한 질감을 따로 얹는다 */
+.inked {
+  position: relative;
+  z-index: 1;
+}
+.inked::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  background: var(--grain) 0 0 / 300px;
+  opacity: 0.66;
+  mix-blend-mode: var(--blend);
+}
+
+/* ───────── 첫 화면 ───────── */
+/* --u: 시안의 1px. 화면이 좁거나 낮으면 같은 비율로 줄어 버튼까지 한 화면에 들어온다 */
+.hero {
+  --u: min(100vw / 1440, max(0.8px, (100svh - 76px) / 836), 1px);
+  height: calc(836 * var(--u));
+  padding: 0 calc(var(--px) - 8px);
+}
+.title {
+  margin-top: calc(-14 * var(--u));
+  font: 400 calc(344 * var(--u)) / 1 "Anton", sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.title > span {
+  display: block;
+}
+.so {
+  margin-left: calc(-20 * var(--u));
+  color: var(--red);
+  font: 400 calc(256 * var(--u)) / 0.8 "Playball", cursive;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tagWrap {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 2px rgba(21, 18, 10, 0.24))
+    drop-shadow(0 22px 26px rgba(21, 18, 10, 0.36));
+}
+.tag {
+  --hole-y: calc(108 * var(--u));
+  --hole-r: calc(66 * var(--u));
+  position: absolute;
+  top: calc(-76 * var(--u));
+  right: calc(var(--px) + 8px);
+  width: calc(372 * var(--u));
+  height: calc(752 * var(--u));
+  padding: calc(190 * var(--u)) calc(26 * var(--u)) 0;
+  transform: rotate(5deg);
+  pointer-events: auto;
+}
+.tag::after {
+  display: none;
+}
+.tagTitle {
+  width: fit-content;
+  color: var(--red);
+  font: 400 calc(92 * var(--u)) / 0.9 var(--brush);
+  white-space: nowrap;
+}
+.tagTitle::after {
+  background-size: 420px;
+  opacity: 0.85;
+}
+.photo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-top: calc(12 * var(--u));
+}
+.tagName {
+  margin-top: calc(18 * var(--u));
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+}
+.tagRole {
+  margin-top: 2px;
+  font-size: max(13px, calc(18 * var(--u)));
+  font-weight: 500;
+  line-height: 1.35;
+}
+.heroFoot {
+  position: absolute;
+  z-index: 3;
+  left: var(--px);
+  bottom: calc(34 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.lead {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+/* ───────── 답 카드 ───────── */
+.answer {
+  padding: 72px 56px 128px;
+}
+.answerShadow {
+  max-width: 1180px;
+  margin: 0 auto;
+  filter: drop-shadow(0 3px 2px rgba(21, 18, 10, 0.24))
+    drop-shadow(0 26px 30px rgba(21, 18, 10, 0.34));
+}
+.answerCard {
+  --hole-y: 122px;
+  --hole-r: 74px;
+  padding: 236px 84px 76px;
+  transform: rotate(-1.5deg);
+}
+.answerCard h2 {
+  font: 400 min(92px, 6.4vw) / 1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+.answerCard em {
+  color: var(--red);
+  font-style: normal;
+}
+.aside {
+  display: block;
+  color: var(--red);
+  font-family: var(--brush);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+.answerCard .aside {
+  margin: 26px 0 2px;
+  font-size: min(83px, 5.8vw);
+}
+.answerCard .aside:first-child {
+  margin-top: 0;
+}
+/* 스크롤로 들어올 때 카드가 뒤집히며 답이 보인다 */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .answerShadow {
+      transform-origin: 50% 0;
+      animation: flip linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 95%;
+    }
+  }
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(82deg) rotate(3deg);
+  }
+  18% {
+    opacity: 1;
+  }
+}
+
+/* ───────── 대표 작업 ───────── */
+.claim {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 56px;
+  padding: 96px var(--px);
+  overflow: clip;
+}
+.claim.onDark {
+  background: var(--dark);
+  color: #fff;
+}
+.claim.onWhite {
+  background: #fff;
+}
+.claim h2 {
+  font: 400 min(76px, 5.3vw) / 1.12 var(--display);
+  letter-spacing: -0.02em;
+}
+.claim h2 .aside {
+  margin-bottom: 4px;
+  font-size: min(74px, 5.14vw);
+}
+.onDark .aside {
+  color: #eb3a1e;
+}
+.claimText {
+  max-width: 430px;
+  margin-top: 22px;
+  font-size: 19px;
+  line-height: 1.6;
+  opacity: 0.93;
+}
+.claimText b {
+  white-space: nowrap;
+}
+.rail {
+  --rod-y: 30px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  padding: 12px 0;
+}
+/* 벽에서 벽까지 가는 봉. 카드 뒤로 지나간다 */
+.rail::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--rod-y);
+  left: -100vw;
+  right: -100vw;
+  height: 44px;
+  background: url(/home/rod.webp) 0 0 / 100% 44px;
+  filter: drop-shadow(0 13px 7px rgba(21, 18, 10, 0.34));
+}
+.item {
+  position: relative;
+}
+/* 구멍 오른쪽부터는 봉이 카드 앞으로 나온다 */
+.rodFront {
+  position: absolute;
+  z-index: 1;
+  top: 29px;
+  left: calc(50% - 48px);
+  right: -36px;
+  height: 22px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px rgba(21, 18, 10, 0.35))
+    drop-shadow(0 9px 5px rgba(21, 18, 10, 0.42));
+}
+.item:last-child .rodFront {
+  right: -100vw;
+}
+.rodFront::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 38px),
+    url(/home/rod.webp) -340px -11px / 1200px 44px;
+  mask:
+    radial-gradient(circle at 48px 47px, #000 43px, transparent 44px),
+    linear-gradient(90deg, transparent 48px, #000 48px);
+}
+.card {
+  --hole-y: 76px;
+  --hole-r: 48px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 158px 28px 30px;
+  transform-origin: 50% 76px;
+}
+.card h3 {
+  min-height: 62px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.card svg {
+  width: 78%;
+  height: auto;
+  margin: 20px auto;
+}
+.result {
+  margin-top: auto;
+  font: 400 min(36px, 2.5vw) / 1.1 var(--display);
+}
+.caption {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.caption a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+/* 카드 전체를 누를 수 있게 링크 영역을 넓힌다 */
+.caption a::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+.card:hover .caption a {
+  text-decoration-thickness: 3px;
+}
+/* ───────── 공통 섹션 ───────── */
+.section {
+  padding: 104px var(--px) 112px;
+}
+.section h2 {
+  font: 400 84px/1.05 var(--display);
+  letter-spacing: -0.02em;
+}
+.onWhite {
+  background: #fff;
+}
+
+/* ───────── 실무 프로젝트 ───────── */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 48px;
+}
+.column {
+  padding-top: 18px;
+  border-top: 4px solid var(--ink);
+}
+.column h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.figure {
+  margin: 20px 0 14px;
+  font: 400 84px/1 var(--display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.figure svg {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.5em;
+  margin: 0 0.13em;
+  vertical-align: 0.1em;
+}
+.figure small {
+  margin-left: 14px;
+  font: 700 20px/1 "IBM Plex Sans KR", sans-serif;
+  letter-spacing: 0;
+}
+.projects li {
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--ink);
+}
+.projects li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.projects h4 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.projects h4 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.projects h4 a:hover {
+  text-decoration-thickness: 3px;
+}
+.projects p {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.period {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ongoing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 28px;
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 2px solid var(--ink);
+}
+.ongoing h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.ongoing ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.ongoing b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.ongoing .period {
+  margin-top: 4px;
+}
+
+/* ───────── 사이드 프로젝트 ───────── */
+.section.onDark {
+  background: var(--dark);
+  color: #fff;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: 56px;
+}
+.sideShadow {
+  height: auto;
+}
+.sideCard {
+  --hole-y: 88px;
+  --hole-r: 54px;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  padding: 176px 28px 34px;
+  transform: rotate(-4deg);
+}
+.section .sideCard h2 {
+  font-size: min(64px, 4.45vw);
+  line-height: 1.08;
+}
+.moon {
+  width: 236px;
+  height: auto;
+  margin: 28px auto;
+}
+.sideCard strong {
+  font: 400 40px/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.sideKinds {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 20px;
+}
+.shots img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top;
+  outline: 1px solid rgba(255, 255, 255, 0.22);
+}
+.shots h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.shots p {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.shots a {
+  display: inline-block;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.facts {
+  border-top: 2px solid currentColor;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.facts dt {
+  font-weight: 700;
+}
+.facts a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.facts a:hover {
+  text-decoration-thickness: 2px;
+}
+.shots + .facts {
+  margin-top: 36px;
+}
+.shots + .facts > div {
+  padding: 18px 0;
+}
+
+/* ───────── 기술 ───────── */
+.skillsHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+.skillRow {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 2px solid var(--ink);
+}
+.skillRow h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+}
+.tags li {
+  position: relative;
+  padding: 11px 18px 11px 38px;
+  border-radius: 4px;
+  background: var(--ink) url(/home/paper.webp) 0 0 / 420px;
+  box-shadow:
+    0 1px 1px rgba(21, 18, 10, 0.25),
+    0 6px 9px rgba(21, 18, 10, 0.22);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.tags li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: inset 0 2px 2px rgba(21, 18, 10, 0.4);
+}
+.tags .proficient {
+  background-color: #fff;
+  color: var(--ink);
+}
+.tags .familiar {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+  font-weight: 500;
+}
+.tags .familiar::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.legend li {
+  padding: 7px 14px 7px 32px;
+  font-size: 16px;
+}
+.legend li::before {
+  left: 12px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+}
+
+/* ───────── 연락 ───────── */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 56px;
+}
+.section .closing {
+  font: 400 min(88px, 6.1vw) / 1.14 var(--display);
+  letter-spacing: -0.02em;
+}
+.closing .aside {
+  margin-bottom: 2px;
+  font-size: min(96px, 6.7vw);
+}
+.closingSub {
+  margin-top: 18px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.contactCard {
+  --hole-y: 88px;
+  --hole-r: 54px;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  padding: 176px 28px 34px;
+  transform: rotate(4deg);
+}
+.contactName {
+  font: 400 62px/1 var(--display);
+}
+.contactRole {
+  margin: 14px 0 34px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.contactCard dl {
+  margin-top: auto;
+}
+.contactCard dl > div {
+  padding: 13px 0 15px;
+  border-top: 2px solid var(--ink);
+}
+.contactCard dt {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.contactCard dd {
+  margin-top: 1px;
+  font-size: min(21px, 1.6vw);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ───────── 태블릿 ───────── */
+@media (max-width: 1180px) {
+  .page {
+    --px: 40px;
+  }
+  .bar {
+    gap: 40px;
+  }
+  .nav {
+    gap: 20px;
+  }
+  .heroFoot {
+    gap: 24px;
+  }
+  .lead {
+    font-size: 22px;
+  }
+  .answerCard {
+    padding: 210px 56px 60px;
+  }
+  .claim {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block: 80px;
+  }
+  .claim h2 br {
+    display: none;
+  }
+  .claim h2,
+  .claim h2 .aside {
+    font-size: 64px;
+  }
+  .claimText {
+    max-width: 620px;
+  }
+  .result {
+    font-size: min(36px, 3.6vw);
+  }
+  .section h2 {
+    font-size: 68px;
+  }
+  .columns {
+    gap: 32px;
+  }
+  .figure {
+    font-size: 68px;
+  }
+  .figure small {
+    display: block;
+    margin: 12px 0 0;
+  }
+  .split {
+    gap: 40px;
+  }
+  .facts > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .sideCard {
+    min-height: 480px;
+    padding-inline: 22px;
+  }
+  .moon {
+    width: 100%;
+  }
+  .sideCard strong {
+    font-size: min(40px, 3.3vw);
+  }
+  .contact {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 40px;
+  }
+  .contactCard dd {
+    font-size: 18px;
+  }
+}
+
+/* 메뉴가 첫 화면 카드와 겹치는 폭부터는 메뉴를 접는다 */
+@media (max-width: 1023px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* ───────── 휴대폰 ───────── */
+@media (max-width: 760px) {
+  .page {
+    --px: 20px;
+  }
+  .bar {
+    padding-block: 12px;
+  }
+
+  .hero {
+    --u: min(100vw / 390, 1.4px);
+    height: calc(842 * var(--u));
+    padding: 0 16px;
+  }
+  .title {
+    margin-top: 0;
+    font-size: calc(130 * var(--u));
+    line-height: 1.04;
+  }
+  .so {
+    margin-left: calc(-6 * var(--u));
+    font-size: calc(104 * var(--u));
+  }
+  .tag {
+    --hole-y: calc(56 * var(--u));
+    --hole-r: calc(34 * var(--u));
+    top: calc(262 * var(--u));
+    right: calc(26 * var(--u));
+    width: calc(200 * var(--u));
+    height: calc(424 * var(--u));
+    padding: calc(102 * var(--u)) calc(16 * var(--u)) 0;
+  }
+  .tagTitle {
+    font-size: calc(51 * var(--u));
+  }
+  .photo {
+    margin-top: calc(6 * var(--u));
+  }
+  .tagName {
+    margin-top: calc(8 * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+  .tagRole {
+    font-size: calc(13 * var(--u));
+  }
+  .heroFoot {
+    right: 20px;
+    bottom: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .lead {
+    font-size: 23px;
+  }
+
+  .paper::after {
+    background-size: 230px;
+  }
+  .answer {
+    padding: 28px 16px 72px;
+  }
+  .answerCard {
+    --hole-y: 68px;
+    --hole-r: 42px;
+    padding: 132px 24px 34px;
+  }
+  .answerCard h2 {
+    font-size: min(31px, 7.95vw);
+    line-height: 1.2;
+  }
+  .answerCard .aside {
+    margin: 14px 0 0;
+    font-size: min(41px, 10.5vw);
+  }
+
+  .claim {
+    gap: 20px;
+    padding: 60px 0 36px;
+  }
+  .claim > div {
+    padding: 0 20px;
+  }
+  .claim h2 {
+    font-size: 43px;
+  }
+  .claim h2 br {
+    display: inline;
+  }
+  .claim h2 .aside {
+    margin-bottom: 2px;
+    font-size: 48px;
+  }
+  .claimText {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .rail {
+    --rod-y: 28px;
+    display: flex;
+    gap: 16px;
+    padding: 10px 20px 48px;
+    overflow-x: auto;
+    scroll-padding-left: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .rail::before {
+    left: 0;
+    right: auto;
+    width: max(100vw, 668px);
+    background-position: -80px 0;
+    background-size: 1200px 44px;
+  }
+  .item {
+    flex: 0 0 306px;
+    scroll-snap-align: start;
+  }
+  .rodFront {
+    right: -16px;
+  }
+  .item:last-child .rodFront {
+    right: -20px;
+  }
+  .card {
+    padding: 150px 22px 26px;
+  }
+  .card h3 {
+    min-height: 54px;
+    font-size: 20px;
+  }
+  .result {
+    font-size: 29px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+  .section h2 {
+    font-size: 44px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 28px;
+  }
+  .figure {
+    margin: 14px 0 10px;
+    font-size: 62px;
+  }
+  .figure small {
+    display: inline;
+    margin: 0 0 0 10px;
+    font-size: 17px;
+  }
+  .projects li {
+    padding: 16px 0 18px;
+  }
+  .projects h4 {
+    font-size: 20px;
+  }
+  .projects p {
+    font-size: 16px;
+  }
+  .ongoing,
+  .ongoing ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .sideShadow {
+    width: 270px;
+  }
+  .sideCard,
+  .contactCard {
+    --hole-y: 70px;
+    --hole-r: 42px;
+  }
+  .sideCard {
+    min-height: 340px;
+    padding: 122px 22px 20px;
+  }
+  .section .sideCard h2 {
+    font-size: 34px;
+    white-space: nowrap;
+  }
+  .moon {
+    width: 126px;
+    margin: 12px auto 10px;
+  }
+  .sideCard strong {
+    font-size: 28px;
+  }
+  .sideKinds {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .facts > div,
+  .shots + .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 0;
+    font-size: 16px;
+  }
+
+  .skillsHead {
+    display: block;
+    margin-bottom: 24px;
+  }
+  .legend {
+    margin-top: 16px;
+  }
+  .skillRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0 22px;
+  }
+  .skillRow h3 {
+    font-size: 17px;
+  }
+  .tags {
+    gap: 9px;
+  }
+  .tags li {
+    padding: 8px 14px 8px 32px;
+    font-size: 17px;
+  }
+  .tags li::before {
+    left: 12px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+  }
+  .legend li {
+    padding: 6px 12px 6px 28px;
+    font-size: 15px;
+  }
+  .legend li::before {
+    left: 10px;
+  }
+
+  /* 버튼은 연락처 카드 아래로 */
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .contactText {
+    display: contents;
+  }
+  .section .closing {
+    font-size: min(45px, 11.5vw);
+  }
+  .closing .aside {
+    font-size: 56px;
+  }
+  .closingSub {
+    margin-top: 12px;
+    font-size: 18px;
+  }
+  .contactShadow {
+    max-width: 300px;
+    margin-top: 32px;
+  }
+  .contactCard {
+    min-height: 430px;
+    padding: 138px 22px 24px;
+  }
+  .contactName {
+    font-size: 46px;
+  }
+  .contactRole {
+    margin: 8px 0 26px;
+    font-size: 17px;
+  }
+  .actions {
+    order: 3;
+  }
+  .actions .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

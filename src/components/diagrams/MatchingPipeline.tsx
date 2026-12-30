@@ -102,7 +102,7 @@ function Narrow() {
       {/* 기준 데이터를 담당 구역 조회가 참조 */}
       <path
         d={`M ${X + W} ${my + H / 2} H ${X + W + 60} V ${sy(2) + H / 2} H ${X + W + 10}`}
-        className="fill-none stroke-blue-400 dark:stroke-blue-400/70"
+        className="fill-none stroke-[#15120a]"
         strokeWidth={1.4}
         strokeDasharray="4 3"
       />
@@ -198,12 +198,12 @@ export default function MatchingPipeline() {
         {/* 정규화 결과가 기준 데이터로 수렴 */}
         <path
           d={`M ${x(3) + W / 2} ${y1 + H} V ${y1 + H + 16} H ${midX + midW / 2} V ${yMid - 6}`}
-          className="fill-none stroke-blue-400 dark:stroke-blue-400/70"
+          className="fill-none stroke-[#15120a]"
           strokeWidth={1.4}
         />
         <path
           d={`M ${midX + midW / 2} ${yMid} l -3.5 -7 l 7 0 z`}
-          className="fill-blue-400"
+          className="fill-[#15120a]"
         />
 
         <Node
@@ -219,13 +219,13 @@ export default function MatchingPipeline() {
         {/* 기준 데이터를 매칭 단계가 참조 */}
         <path
           d={`M ${midX + midW / 2} ${yMid + H} V ${y2 - 24} H ${x(2) + W / 2} V ${y2 - 6}`}
-          className="fill-none stroke-blue-400 dark:stroke-blue-400/70"
+          className="fill-none stroke-[#15120a]"
           strokeWidth={1.4}
           strokeDasharray="4 3"
         />
         <path
           d={`M ${x(2) + W / 2} ${y2} l -3.5 -7 l 7 0 z`}
-          className="fill-blue-400"
+          className="fill-[#15120a]"
         />
 
         {/* 2단계 — 배정 */}

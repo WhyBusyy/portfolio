@@ -1,12 +1,12 @@
 import { Metadata } from "next";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import Work from "@/components/Work";
-import SideProjects from "@/components/SideProjects";
-import Skills from "@/components/Skills";
-import HowIWork from "@/components/HowIWork";
-import FeaturedWork from "@/components/FeaturedWork";
-import Profile from "@/components/Profile";
+import { Answer, Hero } from "@/components/home/Intro";
+import Claims from "@/components/home/Claims";
+import Projects from "@/components/home/Projects";
+import SideProjects from "@/components/home/SideProjects";
+import Skills from "@/components/home/Skills";
+import { About, Contact } from "@/components/home/Outro";
+import Header from "@/components/site/Header";
+import styles from "@/components/site/site.module.css";
 import { SITE_URL } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -70,7 +70,6 @@ const profileJsonLd = {
     },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "서대문구",
       addressRegion: "서울",
       addressCountry: "KR",
     },
@@ -102,16 +101,19 @@ export default function Home() {
       <a href="#main-content" className="skip-link">
         본문으로 바로가기
       </a>
-      <Navigation />
-      <main id="main-content" tabIndex={-1} className="min-h-screen focus:outline-none">
-        <Hero />
-        <FeaturedWork />
-        <HowIWork />
-        <Work />
-        <SideProjects />
-        <Skills />
-        <Profile />
-      </main>
+      <div id="top" className={styles.page}>
+        <Header />
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
+          <Hero />
+          <Answer />
+          <Claims />
+          <Projects />
+          <SideProjects />
+          <Skills />
+          <About />
+          <Contact />
+        </main>
+      </div>
     </>
   );
 }

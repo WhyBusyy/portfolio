@@ -4,15 +4,15 @@
  * 사내 데이터·화면·고객사명은 넣지 않는다 — 구조와 흐름만 표현한다.
  */
 
-export const FILL_BOX = "fill-white dark:fill-white/[0.04]";
-export const FILL_MUTED = "fill-slate-50 dark:fill-white/[0.02]";
-export const FILL_ACCENT = "fill-blue-50 dark:fill-blue-500/[0.12]";
-export const STROKE_BOX = "stroke-slate-200 dark:stroke-white/[0.14]";
-export const STROKE_ACCENT = "stroke-blue-400 dark:stroke-blue-400/70";
-export const STROKE_LINE = "stroke-slate-300 dark:stroke-white/25";
-export const TEXT = "fill-slate-700 dark:fill-slate-200";
-export const TEXT_MUTED = "fill-slate-400 dark:fill-slate-500";
-export const TEXT_ACCENT = "fill-blue-700 dark:fill-blue-300";
+export const FILL_BOX = "fill-white";
+export const FILL_MUTED = "fill-[#f5f0e2]";
+export const FILL_ACCENT = "fill-[#ffc81e]";
+export const STROKE_BOX = "stroke-[#15120a]";
+export const STROKE_ACCENT = "stroke-[#15120a]";
+export const STROKE_LINE = "stroke-[#15120a]";
+export const TEXT = "fill-[#15120a]";
+export const TEXT_MUTED = "fill-[#5d5642]";
+export const TEXT_ACCENT = "fill-[#15120a]";
 
 /** 다이어그램 바깥 껍데기 — 캡션과 접근성 이름을 함께 붙인다. */
 export function Figure({
@@ -38,7 +38,7 @@ export function Figure({
   className?: string;
 }) {
   return (
-    <figure className={`my-8 ${className}`}>
+    <figure className={className}>
       <div className="overflow-x-auto">
         <svg
           viewBox={viewBox}
@@ -52,7 +52,7 @@ export function Figure({
       </div>
       {footer}
       {caption && (
-        <figcaption className="mt-3 text-xs text-slate-500 dark:text-slate-400 text-center">
+        <figcaption className="mt-3 text-[15px] leading-relaxed text-[#5d5642]">
           {caption}
         </figcaption>
       )}
@@ -60,7 +60,7 @@ export function Figure({
   );
 }
 
-/** 기본 노드. accent=true 면 강조(파랑), dashed=true 면 점선 테두리. */
+/** 기본 노드. accent=true 면 강조(노랑), dashed=true 면 점선 테두리. */
 export function Node({
   x,
   y,
@@ -117,7 +117,7 @@ export function Node({
       style={{ transition: "opacity 300ms" }}
       className={`motion-reduce:!transition-none ${
         onSelect
-          ? "cursor-pointer outline-none [&:focus-visible>rect]:stroke-blue-500 [&:focus-visible>rect]:[stroke-width:2.5]"
+          ? "cursor-pointer outline-none [&:focus-visible>rect]:[stroke-width:4]"
           : ""
       }`}
     >
@@ -126,11 +126,11 @@ export function Node({
         y={y}
         width={w}
         height={h}
-        rx={8}
+        rx={3}
         className={`${accent || active ? FILL_ACCENT : muted ? FILL_MUTED : FILL_BOX} ${
           accent || active ? STROKE_ACCENT : STROKE_BOX
         }`}
-        strokeWidth={active ? 2 : 1}
+        strokeWidth={active ? 3 : 1.4}
         strokeDasharray={dashed ? "4 3" : undefined}
       />
       <text
@@ -157,7 +157,7 @@ export function Node({
   );
 }
 
-/** 화살표. 화살촉은 마커 대신 path 로 직접 그려 다크모드 색을 따라가게 한다. */
+/** 화살표. 화살촉은 마커 대신 path 로 직접 그린다. */
 export function Arrow({
   x1,
   y1,
@@ -198,7 +198,7 @@ export function Arrow({
       />
       <path
         d={`M ${x2} ${y2} L ${hx + px} ${hy + py} L ${hx - px} ${hy - py} Z`}
-        className={accent ? "fill-blue-400" : "fill-slate-300 dark:fill-white/25"}
+        className={"fill-[#15120a]"}
       />
     </g>
   );
@@ -282,7 +282,7 @@ export function Bracket({
         y={y}
         width={w}
         height={h}
-        rx={10}
+        rx={4}
         className={`fill-none ${STROKE_ACCENT}`}
         strokeWidth={1}
         strokeDasharray="5 4"

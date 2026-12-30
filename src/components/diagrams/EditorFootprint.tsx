@@ -54,7 +54,7 @@ function chart(x0: number, maxW: number, deployW: number) {
         y1={124}
         x2={x0 + maxW}
         y2={124}
-        className="stroke-slate-200 dark:stroke-white/[0.14]"
+        className="stroke-[#15120a]"
         strokeWidth={1}
       />
       {[1, 10, 100, 1000].map((mb) => (
@@ -64,7 +64,7 @@ function chart(x0: number, maxW: number, deployW: number) {
             y1={124}
             x2={x0 + scale(mb)}
             y2={129}
-            className="stroke-slate-200 dark:stroke-white/[0.14]"
+            className="stroke-[#15120a]"
             strokeWidth={1}
           />
           <Txt x={x0 + scale(mb)} y={142} anchor="middle" muted size={9.5}>
@@ -93,7 +93,7 @@ function chart(x0: number, maxW: number, deployW: number) {
         strokeWidth={1}
       />
       <Txt x={x0 + deployW + 10} y={213} muted bold>
-        12분
+        100%
       </Txt>
 
       <Txt x={lx} y={242} anchor="end" bold>
@@ -109,7 +109,7 @@ function chart(x0: number, maxW: number, deployW: number) {
         strokeWidth={1}
       />
       <Txt x={x0 + deployW / 2 + 10} y={241} accent bold>
-        6분
+        약 50%
       </Txt>
     </g>
   );

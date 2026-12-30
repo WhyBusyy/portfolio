@@ -27,7 +27,7 @@ function before(L: number, oy: number) {
         y={oy + 34}
         width={colW + 24}
         height={252}
-        rx={12}
+        rx={4}
         className={`${FILL_MUTED} ${STROKE_BOX}`}
         strokeWidth={1}
       />
@@ -40,7 +40,7 @@ function before(L: number, oy: number) {
         d={`M ${L + colW - 40} ${oy + 98} C ${L + colW - 18} ${oy + 120}, ${L + colW - 18} ${oy + 158}, ${
           L + colW - 40
         } ${oy + 194}`}
-        className="fill-none stroke-slate-400 dark:stroke-slate-500"
+        className="fill-none stroke-[#15120a]"
         strokeWidth={1.4}
         strokeDasharray="4 3"
       />
