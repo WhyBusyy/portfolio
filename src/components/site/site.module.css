@@ -80,12 +80,11 @@
 /* 그림자는 바깥 요소에, 찢긴 외곽선은 ::before 에 둔다. */
 .shadow {
   height: 100%;
-  filter: drop-shadow(0 2px 1px rgba(21, 18, 10, 0.22))
-    drop-shadow(0 16px 18px rgba(21, 18, 10, 0.3));
+  filter: drop-shadow(0 16px 18px rgba(21, 18, 10, 0.36));
+  will-change: transform;
 }
 .onDark .shadow {
-  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.6))
-    drop-shadow(0 18px 18px rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.75));
 }
 .paper {
   position: relative;
@@ -194,8 +193,8 @@
   z-index: 2;
   inset: 0;
   pointer-events: none;
-  filter: drop-shadow(0 3px 2px rgba(21, 18, 10, 0.24))
-    drop-shadow(0 22px 26px rgba(21, 18, 10, 0.36));
+  filter: drop-shadow(0 22px 26px rgba(21, 18, 10, 0.42));
+  will-change: transform;
 }
 .tag {
   --hole-y: calc(108 * var(--u));
@@ -262,8 +261,8 @@
 .answerShadow {
   max-width: 1180px;
   margin: 0 auto;
-  filter: drop-shadow(0 3px 2px rgba(21, 18, 10, 0.24))
-    drop-shadow(0 26px 30px rgba(21, 18, 10, 0.34));
+  filter: drop-shadow(0 26px 30px rgba(21, 18, 10, 0.4));
+  will-change: transform;
 }
 .answerCard {
   --hole-y: 122px;
