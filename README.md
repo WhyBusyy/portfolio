@@ -8,45 +8,41 @@ Next.js, TypeScript, React 기반의 프로덕트 엔지니어(프론트엔드) 
 ## 기술 스택
 
 - **Frontend**: Next.js 16, React 19, TypeScript
-- **Styling**: Tailwind CSS 3
-- **Animation**: Framer Motion
+- **Styling**: CSS Modules, Tailwind CSS 3(다이어그램)
 - **Icons**: Lucide React
-- **Font**: Pretendard (variable dynamic subset)
+- **Font**: Anton · Playball · Black Han Sans · East Sea Dokdo · IBM Plex Sans KR (Google Fonts)
 - **Deployment**: Vercel
 
 ## 주요 기능
 
-- **히어로 인터랙션**
-  - 목걸이 줄에 매달린 사원증이 위에서 내려와 흔들리다 멈추고, 커서가 깜빡인 뒤 문구가 타이핑되며, 폴더가 바탕화면 아이콘처럼 생기는 첫 등장 연출
-  - 목에 걸린 사원증이 커서 쪽으로 끌려오고, 줄 방향만큼 기울며, 목걸이 줄은 카드를 따라 휘었다가 곧게 돌아옴
-  - 3D 캐릭터는 커서 쪽으로 기울고 눈동자가 따라가며 가끔 깜빡임 (눈동자를 지운 얼굴 위에 눈동자·눈꺼풀 조각을 SVG 로 겹침)
-  - 동작 줄이기 설정이면 연출과 움직임 없이 최종 화면만 보여 줌
+- **질문 → 답 → 근거로 이어지는 메인 페이지**: "Why so busyy?"로 묻고, 답 카드의 세 문장을 아래 섹션이 하나씩 받아 문제와 결과로 보여 줌
+- **문고리 팻말 카드**: 불규칙하게 찢긴 외곽선과 구멍(clip-path), 종이 질감, 글씨 위 잉크 질감을 겹친 카드. 봉이 구멍을 지나 카드 앞뒤로 엇갈림
+- **스크롤 연출**: 답 카드가 스크롤에 맞춰 뒤집히며 나타남 (CSS `animation-timeline`, 동작 줄이기 설정이면 멈춘 화면)
 - **반응형 디자인**: 모바일, 태블릿, 데스크톱 모든 기기에서 최적화
-- **다크 모드**: 기본값은 시스템 설정을 따르고, 직접 바꾼 테마는 로컬 스토리지에 저장 (첫 렌더 전에 적용해 깜빡임 없음)
 - **프로젝트 케이스 스터디**: `/projects/[slug]` 동적 라우트를 통한 프로젝트 상세 페이지 (도전과제, 해결방안, 성과 지표 포함)
-- **구조 다이어그램**: 프로젝트별 구조·흐름을 인라인 SVG 로 직접 작성 (외부 의존성 없음, 라이트/다크 대응). 일부는 노드에 마우스를 올리거나 누르면 설명이 바뀌는 인터랙티브 방식이며, 좁은 화면에서는 세로 배치로 바뀌어 가로 스크롤이 생기지 않음
+- **구조 다이어그램**: 프로젝트별 구조·흐름을 인라인 SVG 로 직접 작성 (외부 의존성 없음). 일부는 노드에 마우스를 올리거나 누르면 설명이 바뀌는 인터랙티브 방식이며, 좁은 화면에서는 세로 배치로 바뀌어 가로 스크롤이 생기지 않음
 - **의사결정 기록**: 후보를 비교해 방향을 정한 프로젝트에 채택·기각 사유와 판단 기준을 함께 표기
-- **스킬 숙련도 시각화**: core / proficient / familiar 3단계 타일 + 분야 필터
-- **스크롤 인터랙션**: Framer Motion `useScroll` 기반. Selected Work 는 스크롤에 맞춰 오른쪽 예시 화면이 바뀌는 고정(sticky) 구성
-- **접근성**: skip navigation, 섹션별 aria-labelledby, `prefers-reduced-motion` 대응, 타이핑 제목은 스크린 리더가 처음부터 전체 문장을 읽음
-- **성능**: 폰트 동적 서브셋으로 전송량 감축, 이미지 `next/image` 최적화
+- **스킬 숙련도 시각화**: 분야별로 나눈 주력 / 능숙 / 사용 경험 3단계 태그
+- **접근성**: skip navigation, 섹션별 aria-labelledby, `prefers-reduced-motion` 대응, 그림마다 대체 텍스트
+- **성능**: 조작이 필요한 곳만 클라이언트 컴포넌트, 폰트 동적 서브셋으로 전송량 감축, 이미지 `next/image` 최적화
 - **SEO**: Open Graph, Twitter Card, JSON-LD, sitemap/robots, 정적 생성(SSG)
 
 ## 섹션 구성
 
 ```
-Navigation ── 상단 네비게이션 (섹션 앵커, 다크모드 토글)
-Hero ──────── 파란 첫 화면: 왼쪽 한 줄 소개, 가운데 사원증 카드, 오른쪽 섹션 폴더
-FeaturedWork  Selected Work: 대표 작업 4개와 판단 한 줄 (스크롤 연동 예시 화면)
-HowIWork ──── 일할 때 지키는 기준 (각 항목에서 근거가 되는 프로젝트로 이동)
-Work ──────── Projects: 회사 프로젝트 (트랙 탭 + 펼치는 목록, 상세 페이지 연결)
-SideProjects  개인 프로젝트 (2열 격자, 서비스·GitHub·npm 링크)
-Skills ────── 기술 스택 (분야 필터 + 숙련도 범례)
-Profile ───── About: 연락처, 학력·자격증·어학, Beyond Code
+Header ─────── 로고, 섹션 바로가기 (1023px 이하에서는 로고만)
+Hero ───────── "Why so busyy?"와 사진 팻말
+Answer ─────── 답 카드: 문제를 먼저 찾고 / 기어이 자동화하고 / 끝까지 고치느라 바쁩니다
+Claims ─────── 답의 세 문장마다 대표 작업 2개 (문제 → 결과 카드, 상세 페이지 연결)
+Projects ───── 실무 프로젝트: 프론트엔드 / 제품 개발 / 자동화, 상시 업무
+SideProjects ─ 앱, 웹, 오픈소스
+Skills ─────── 기술 (분야별, 숙련도 3단계)
+About ──────── 경력, 개발 외 경험, 학력·자격증
+Contact ────── 메일, GitHub
 ```
 
-프로젝트 상세 페이지는 `Overview → Decisions → Structure(다이어그램) → Challenges & Solutions → Impact` 순으로 구성됩니다.
-`Decisions` 는 후보 비교 기록이 남아 있는 프로젝트에만 렌더링됩니다 (`projects.ts` 의 `decisions` 필드).
+프로젝트 상세 페이지는 `첫 화면(메인의 카드) → 개요 → 선택 기준 → 구조(다이어그램) → 문제와 해결 → 결과` 순으로 구성됩니다.
+`선택 기준` 은 후보 비교 기록이 남아 있는 프로젝트에만 렌더링됩니다 (`projects.ts` 의 `decisions` 필드).
 
 ## 프로젝트 구조
 
@@ -55,7 +51,8 @@ portfolio/
 ├── src/
 │   ├── app/
 │   │   ├── globals.css                # 전역 스타일 · 디자인 토큰
-│   │   ├── layout.tsx                 # 루트 레이아웃 (Pretendard 폰트)
+│   │   ├── layout.tsx                 # 루트 레이아웃 (폰트)
+│   │   ├── not-found.tsx              # 없는 주소
 │   │   ├── page.tsx                   # 메인 페이지 (JSON-LD 포함)
 │   │   ├── sitemap.ts                 # 사이트맵 생성
 │   │   ├── robots.ts                  # robots.txt 생성
@@ -63,20 +60,25 @@ portfolio/
 │   │   │   └── tiptap-editor-kit/     # npm 패키지 데모 페이지
 │   │   └── projects/
 │   │       └── [slug]/
-│   │           ├── page.tsx           # 프로젝트 상세 (서버 컴포넌트, SSG)
-│   │           └── ProjectDetailClient.tsx
+│   │           └── page.tsx           # 프로젝트 상세 (SSG)
 │   ├── components/
-│   │   ├── Navigation.tsx             # 네비게이션 바 (다크모드 토글)
-│   │   ├── Hero.tsx                   # 히어로 섹션 (HeroStage 감싸기)
-│   │   ├── HeroStage.tsx              # 히어로 첫 화면 (카드 + 폴더)
-│   │   ├── HeroMedia.tsx              # 커서를 따라보는 3D 캐릭터
-│   │   ├── FeaturedWork.tsx           # Selected Work (스크롤 연동)
-│   │   ├── featured/fragments.tsx     # Selected Work 예시 화면
-│   │   ├── Work.tsx                   # 회사 프로젝트 (트랙 탭)
-│   │   ├── SideProjects.tsx           # 개인 프로젝트 (2열 격자)
-│   │   ├── Skills.tsx                 # 기술 스택 (숙련도 구분)
-│   │   ├── HowIWork.tsx               # 일하는 방식
-│   │   ├── Profile.tsx                # About · 연락처 · Beyond Code
+│   │   ├── site/                      # 모든 페이지 공용
+│   │   │   ├── site.module.css        # 공통 · 메인 페이지 스타일
+│   │   │   ├── sub.module.css         # 상세 · 데모 · 404 스타일
+│   │   │   ├── paperEdges.module.css  # 찢긴 외곽선 (스크립트가 생성)
+│   │   │   ├── Paper.tsx              # 팻말 카드
+│   │   │   ├── pictures.tsx           # 카드 그림
+│   │   │   └── Header.tsx             # 상단 메뉴
+│   │   ├── home/                      # 메인 페이지 섹션
+│   │   │   ├── Intro.tsx              # 첫 화면, 답 카드
+│   │   │   ├── Claims.tsx             # 대표 작업 세 섹션
+│   │   │   ├── Projects.tsx           # 실무 프로젝트
+│   │   │   ├── SideProjects.tsx       # 사이드 프로젝트
+│   │   │   ├── Skills.tsx             # 기술
+│   │   │   └── Outro.tsx              # 소개, 연락
+│   │   ├── project/
+│   │   │   ├── ProjectDetail.tsx      # 프로젝트 상세
+│   │   │   └── heroCards.tsx          # 상세 첫 화면 카드 (slug 별)
 │   │   └── diagrams/
 │   │       ├── primitives.tsx         # 다이어그램 공용 시각 언어
 │   │       ├── DetailPanel.tsx        # 인터랙티브 다이어그램 설명 칸
@@ -89,7 +91,8 @@ portfolio/
 │   └── types/
 │       └── project.ts                 # 프로젝트 타입 정의
 ├── public/                            # 이미지 · 로고 · OG 이미지
-│   └── hero/                          # 3D 캐릭터 얼굴 · 눈동자 · 눈꺼풀 조각
+│   └── home/                          # 종이·잉크·봉 질감, 프로필 사진
+├── scripts/paper-edges.mjs            # 찢긴 외곽선 생성
 ├── .agents/product-marketing.md       # 마케팅 스킬이 참고하는 포지셔닝 기준 문서
 ├── tailwind.config.ts
 └── package.json
@@ -124,26 +127,23 @@ npm start
 
 - **src/data/projects.ts**: 프로젝트 데이터 (개요, 도전과제, 성과 지표, 기술 스택)
 - **src/constants/site.ts**: 배포 URL (OG 이미지 · JSON-LD · sitemap · robots 에 전파)
-- **HeroStage.tsx**: 히어로 첫 화면. 파란 바탕에 왼쪽 한 줄 소개(타이핑), 가운데 목걸이 줄에 걸린 사원증, 오른쪽 섹션 폴더 6개. 등장 시점·끌림 거리·줄 휨 정도는 파일 위쪽 상수로 조절
-- **HeroMedia.tsx**: 사원증 카드 속 3D 캐릭터. 커서 쪽으로 기울고, 눈동자를 지운 얼굴(`character.webp`) 위에서 눈동자(`pupil-*.webp`)가 움직이며 눈꺼풀(`lid-*.webp`)이 위를 덮음
-- **FeaturedWork.tsx**: 대표 작업 4개 (판단 한 줄, 지표, 예시 화면)
-- **Work.tsx**: 회사 프로젝트 목록 (트랙 구성) 및 상세 페이지 연결
-- **SideProjects.tsx**: 개인 프로젝트 목록 (서비스/GitHub/npm 링크). 화면 이미지를 바꿀 때는 파일 이름도 바꿔야 이미지 캐시에 옛 화면이 남지 않음
-- **Skills.tsx**: 기술 스택 카테고리 및 숙련도 (core/proficient/familiar)
-- **HowIWork.tsx**: 일하는 방식과 근거가 되는 프로젝트 링크
-- **Profile.tsx**: 연락처, 학력·자격증·어학, 비개발 경험
+- **home/Intro.tsx**: 첫 화면 문구와 답 카드
+- **home/Claims.tsx**: 대표 작업 6개 (문제, 그림, 결과, 상세 페이지)
+- **home/Projects.tsx**: 실무 프로젝트 목록과 상세 페이지 연결
+- **home/SideProjects.tsx**: 사이드 프로젝트. 화면 이미지를 바꿀 때는 파일 이름도 바꿔야 이미지 캐시에 옛 화면이 남지 않음
+- **home/Skills.tsx**: 기술 분야와 숙련도 (core/proficient/familiar)
+- **home/Outro.tsx**: 경력, 개발 외 경험, 학력·자격증, 연락처
+- **scripts/paper-edges.mjs**: 찢긴 외곽선의 굴곡을 바꾼 뒤 `node scripts/paper-edges.mjs`
 
 ### 디자인 토큰
 
-- **포인트 색상**: `blue-600` / `dark:blue-400`
-- **히어로 배경**: `blue-600` / `dark:blue-700` (사이트에서 큰 색 면은 여기 한 곳)
-- **배경 색상**: `bg-white` / `dark:bg-dark-bg` (#0a0a0a)
-- **라운드**: 두 단계로 고정 (`md`/`lg` 6px, `xl`/`2xl` 12px, `tailwind.config.ts`)
-- **섹션 구분**: 카드 대신 섹션 사이 옅은 경계선 (`globals.css` 의 `main > section + section`)
+- **색**: 노랑 `#FFC81E`, 먹색 `#15120A`, 어두운 배경 `#1D1910`, 빨강 `#D42A12`(글씨에만) — `site.module.css` 의 `.page` 변수
+- **섹션 구분**: 경계선 대신 배경색(노랑·흰색·어두운색)을 번갈아 사용
 
 ### 프로젝트 상세 페이지 추가
 
 `src/data/projects.ts`에 새 프로젝트 데이터를 추가하고 `slug` 값을 지정하면 `/projects/[slug]` 경로로 자동 생성됩니다.
+첫 화면에 걸리는 카드는 `src/components/project/heroCards.tsx` 에 같은 `slug` 로 추가합니다.
 
 ### 다이어그램 추가
 
@@ -163,10 +163,8 @@ OG 이미지·JSON-LD·sitemap·robots 가 모두 이 값을 기준으로 생성
 
 ## 디자인 특징
 
-- **미니멀리즘**: 절제된 색상과 여백, 깔끔한 타이포그래피. 대담한 요소는 파란 히어로 한 곳에만
-- **타이포그래피**: Pretendard 웹폰트로 한글 가독성 향상
-- **카드 최소화**: 위계가 있는 곳에만 면을 쓰고, 나머지는 여백과 경계선으로 구분
-- **스킬 숙련도**: 색상 농도로 core/proficient/familiar 시각적 위계 표현
+- **전체 페이지**: 큰 글자와 노랑·먹색·흰색 면으로 구성하고, 종이 질감은 팻말 카드와 기술 태그에만 사용
+- **메인에서 상세로**: 메인에서 누른 카드의 그림과 결과가 상세 페이지 첫 화면에 그대로 걸려 있음
 - **케이스 스터디**: Before/After 비교 카드, 성과 지표 그리드, 구조 다이어그램
 - **반응형 레이아웃**: 모바일 우선 설계, 좁은 화면에서는 다이어그램을 세로 배치로 전환
 
@@ -178,7 +176,7 @@ OG 이미지·JSON-LD·sitemap·robots 가 모두 이 값을 기준으로 생성
 
 - **이메일**: ybg6152@naver.com
 - **GitHub**: [github.com/WhyBusyy](https://github.com/WhyBusyy)
-- **위치**: 서울 서대문구
+- **위치**: 대한민국 서울
 
 ---
 
