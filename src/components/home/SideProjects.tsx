@@ -98,7 +98,7 @@ export default function SideProjects() {
               </dd>
             </div>
             <div>
-              <dt>웹·라이브러리</dt>
+              <dt>라이브러리·게임</dt>
               <dd>
                 <Link href="/demo/tiptap-editor-kit?from=portfolio">tiptap-editor-kit</Link>(에디터 npm
                 패키지), <Out href="https://github.com/WhyBusyy/tui-games">TUI Games</Out>(터미널 게임
